@@ -31,7 +31,7 @@ const WorkExperience = ({ workHistory }) => {
                                 </button>
                             )}
                         </div>
-                        {index === 0 && isOpen && (
+                        {/* {index === 0 && isOpen && (
                             <>
                                 <div className="mt-[15px] mb-[15px] rounded-lg p-[20px] bg-[#f0f8ff]">
                                     <h4 className="font-bold text-dark text-lg sm:text-xl mb-[5px]">
@@ -136,83 +136,9 @@ const WorkExperience = ({ workHistory }) => {
                                         </li>
                                     </ul>
                                 </div>
-                                {/* <div className="mb-[15px] rounded-lg p-[20px] bg-[#f0f8ff]">
-                                    <h4 className="font-bold text-dark text-lg sm:text-xl mb-[5px]">
-                                        Projects Developed:
-                                    </h4>
-                                    <div className="space-y-8">
-                                        {vashcorpWorkData?.map(
-                                            (project, index) => (
-                                                <div
-                                                    key={index}
-                                                    className="text-dark"
-                                                >
-                                                    <p className="text-lg font-semibold">
-                                                        {index + 1}.{' '}
-                                                        <span>
-                                                            {
-                                                                project.projectName
-                                                            }
-                                                        </span>
-                                                    </p>
-                                                    <div className="ml-5 mt-2 text-sm sm:text-base space-y-3">
-                                                        <p className="font-medium mb-1">
-                                                            Roles:
-                                                        </p>
-                                                        {project.projectRoles.map(
-                                                            (role, i) => (
-                                                                <div key={i}>
-                                                                    <p className="font-medium ml-4">
-                                                                        -{' '}
-                                                                        {
-                                                                            role.role
-                                                                        }
-                                                                    </p>
-                                                                    <p className="text-sm ml-8">
-                                                                        {
-                                                                            role.details
-                                                                        }
-                                                                    </p>
-                                                                </div>
-                                                            )
-                                                        )}
-                                                    </div>
-                                                    {project.projectLinks && (
-                                                        <div className="ml-5 mt-2 text-sm sm:text-base space-y-1">
-                                                            <p className="font-medium mb-1">
-                                                                Links:
-                                                            </p>
-                                                            {project.projectLinks.map(
-                                                                (
-                                                                    link,
-                                                                    linkIndex
-                                                                ) => (
-                                                                    <a
-                                                                        key={
-                                                                            linkIndex
-                                                                        }
-                                                                        href={
-                                                                            link.linkUrl
-                                                                        }
-                                                                        target="_blank"
-                                                                        rel="noopener noreferrer"
-                                                                        className="text-blue-600 underline text-sm block ml-4"
-                                                                    >
-                                                                        {
-                                                                            link.linkName
-                                                                        }
-                                                                    </a>
-                                                                )
-                                                            )}
-                                                        </div>
-                                                    )}
-                                                </div>
-                                            )
-                                        )}
-                                    </div>
-                                </div> */}
+                                
                             </>
-                        )}
+                        )} */}
                     </li>
                 ))}
             </ul>

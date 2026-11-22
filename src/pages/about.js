@@ -24,9 +24,14 @@ import profileImage from '../../public/images/profile_pic.jpg'
 const about = () => {
     const workHistory = [
         {
+            position: 'Mid-Level Frontend Developer',
+            company: 'Sprintify IT Services',
+            date: 'June 2026 - November 2026',
+        },
+        {
             position: 'Frontend Developer',
             company: 'Vashcorp',
-            date: 'October 2023 - Present',
+            date: 'October 2023 - April 2026',
         },
         {
             position: 'Junior Unity Programmer',
