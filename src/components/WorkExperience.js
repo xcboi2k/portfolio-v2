@@ -22,14 +22,14 @@ const WorkExperience = ({ workHistory }) => {
                                     {item.date}
                                 </p>
                             </div>
-                            {index === 0 && (
+                            {/* {index === 0 && (
                                 <button
                                     onClick={() => setIsOpen(!isOpen)}
                                     className="text-[#f0f8ff] text-md"
                                 >
                                     {isOpen ? 'See Less' : 'See More'}
                                 </button>
-                            )}
+                            )} */}
                         </div>
                         {/* {index === 0 && isOpen && (
                             <>

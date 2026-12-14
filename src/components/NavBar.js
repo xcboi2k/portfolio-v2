@@ -71,6 +71,7 @@ const NavBar = () => {
                         <CustomLink href="/" title="HOME" className="mb-4 text-[#f0f8ff] text-2xl" onClick={toggleModalClose}/>
                         <CustomLink href="/about" title="ABOUT" className="mb-4 text-[#f0f8ff] text-2xl" onClick={toggleModalClose}/>
                         <CustomLink href="/projects" title="PROJECTS" className="text-[#f0f8ff] text-2xl" onClick={toggleModalClose}/>
+                        <CustomLink href="/developmentDiary" title="DEV DIARY" className="text-[#f0f8ff] text-2xl" onClick={toggleModalClose}/>
                     </nav>
 
                     {/* Social Links */}
@@ -114,6 +115,7 @@ const NavBar = () => {
                 <CustomLink href="/" title="HOME" className="mr-4 text-[#f0f8ff] text-base" />
                 <CustomLink href="/about" title="ABOUT" className="mx-4 text-[#f0f8ff] text-base" />
                 <CustomLink href="/projects" title="PROJECTS" className="ml-4 text-[#f0f8ff] text-base" />
+                <CustomLink href="/developmentDiary" title="DEV DIARY" className="ml-4 text-[#f0f8ff] text-base" />
             </nav>
 
             <nav className="hidden sm:flex items-center">
