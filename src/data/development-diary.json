@@ -79,6 +79,149 @@
               "repository": "",
               "documentation": ""
             }
+          },
+          {
+            "id": "CP-002",
+            "date": "2026-12-15",
+            "title": "Implementing Local Repository CRUD and Automated Testing",
+            "category": "Development and Testing",
+            "status": "In Progress",
+            "summary": "Implemented and tested local database CRUD operations for categories and established automated test coverage for collection management. Added separate Jest test suites to validate database operations, user data isolation, soft deletion, and synchronization queue integration.",
+            "objectives": [
+              "Implement and verify local CRUD operations for application repositories.",
+              "Create organized and readable automated tests for repository functions.",
+              "Validate local database changes and synchronization queue operations.",
+              "Ensure user data isolation and proper handling of deleted records.",
+              "Establish a repeatable testing structure for future repositories."
+            ],
+            "technologies": [
+              "Expo SQLite",
+              "Supabase",
+              "TypeScript",
+              "Jest",
+              "SQL.js",
+              "Expo Crypto"
+            ],
+            "implementation": [
+              {
+                "title": "Category Repository Testing",
+                "description": "Created separate CREATE, READ, UPDATE, and DELETE test suites for the Category Repository. Verified category creation, UUID generation, default values, alphabetical ordering, user ownership, category updates, soft deletion, and synchronization queue operations."
+              },
+              {
+                "title": "Collection Repository Testing",
+                "description": "Created a reusable collection test fixture and separate CREATE, READ, UPDATE, and DELETE test files. Added test cases for collection item management, category associations, amounts, comments, icons, colors, user ownership, and synchronization queue integration."
+              },
+              {
+                "title": "Test Database Environment",
+                "description": "Integrated SQL.js as the SQLite testing environment to execute repository queries without requiring the native Expo SQLite runtime. Added database reset functionality and parameter validation for easier debugging."
+              },
+              {
+                "title": "Synchronization Queue Validation",
+                "description": "Added tests to verify that local INSERT, UPDATE, and DELETE operations generate appropriate synchronization queue records with Supabase-compatible payloads."
+              },
+              {
+                "title": "Organized Test Structure",
+                "description": "Separated test cases by repository operation and introduced readable test identifiers to make test results easier to understand, troubleshoot, and document."
+              }
+            ],
+            "challenges": [
+              {
+                "problem": "Native Expo SQLite is not directly available in the Jest testing environment.",
+                "solution": "Introduced SQL.js as a test database adapter to execute SQL queries during automated tests."
+              },
+              {
+                "problem": "SQL.js rejected undefined values passed to prepared SQL statements.",
+                "solution": "Added SQL parameter validation to identify undefined values and traced the issue to a missing expo-crypto UUID mock in the UPDATE test suite."
+              },
+              {
+                "problem": "Test cases expected records that were not inserted into the isolated test database.",
+                "solution": "Updated test setup and fixtures to explicitly insert the required records before validating repository behavior."
+              },
+              {
+                "problem": "Repository tests were becoming difficult to maintain as the number of test cases increased.",
+                "solution": "Organized tests into separate CREATE, READ, UPDATE, and DELETE files with descriptive test IDs."
+              }
+            ],
+            "tests": {
+              "results": [
+                {
+                  "name": "Category Repository - CREATE",
+                  "status": "Passed",
+                  "details": "Tested category creation, generated UUIDs, default values, and synchronization queue payloads."
+                },
+                {
+                  "name": "Category Repository - READ",
+                  "status": "Passed",
+                  "details": "Tested category retrieval, user filtering, deleted record exclusion, individual lookup, and alphabetical ordering."
+                },
+                {
+                  "name": "Category Repository - UPDATE",
+                  "status": "Passed",
+                  "details": "Tested category field updates, predefined category protection, and synchronization queue payload generation."
+                },
+                {
+                  "name": "Category Repository - DELETE",
+                  "status": "Passed",
+                  "details": "Tested soft deletion, read filtering, synchronization queue generation, and deletion validation."
+                },
+                {
+                  "name": "Collection Repository - CREATE",
+                  "status": "Implemented",
+                  "details": "Created tests for collection item creation, default values, supplied fields, UUID generation, and synchronization queue operations."
+                },
+                {
+                  "name": "Collection Repository - READ",
+                  "status": "Pending",
+                  "details": "Created tests for retrieval, user isolation, individual lookup, deleted record filtering, and descending creation-date ordering."
+                },
+                {
+                  "name": "Collection Repository - UPDATE",
+                  "status": "Pending",
+                  "details": "Created tests for updating collection details, amounts, category associations, comments, icons, colors, and synchronization queue payloads."
+                },
+                {
+                  "name": "Collection Repository - DELETE",
+                  "status": "Pending",
+                  "details": "Created tests for soft deletion, deleted record filtering, synchronization queue operations, and ownership validation."
+                }
+              ]
+            },
+            "errors": [
+              {
+                "problem": "SQL.js rejected an undefined UUID parameter during category update tests.",
+                "solution": "Added a deterministic expo-crypto.randomUUID mock to the UPDATE and DELETE test environments."
+              },
+              {
+                "problem": "Category alphabetical ordering test expected a category that was not present in the test database.",
+                "solution": "Explicitly inserted the missing category into the test database before checking the sorted results."
+              }
+            ],
+            "results": [
+              "Completed Category Repository CRUD test implementation.",
+              "Established reusable SQL.js test database fixtures.",
+              "Validated category synchronization queue integration.",
+              "Created Collection Repository CRUD test suites.",
+              "Established a consistent testing structure for additional repositories."
+            ],
+            "learnings": [
+              "Isolated test databases must explicitly contain all records required by each test.",
+              "Mocking native and platform-specific dependencies is important when testing React Native applications with Jest.",
+              "Repository tests should verify both local database state and synchronization queue behavior.",
+              "Separating test files by CRUD operation improves maintainability and makes test failures easier to identify.",
+              "Local database operations and remote synchronization should be tested as separate responsibilities."
+            ],
+            "nextSteps": [
+              "Run and verify all Collection Repository CRUD tests.",
+              "Implement Wishlist Repository CRUD tests.",
+              "Review test coverage across all local repositories.",
+              "Begin comprehensive synchronization queue tests.",
+              "Test Supabase push and pull synchronization.",
+              "Validate offline mutations and synchronization recovery scenarios."
+            ],
+            "links": {
+              "repository": "",
+              "documentation": ""
+            }
           }
         ]
       }
