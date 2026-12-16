@@ -222,6 +222,247 @@
               "repository": "",
               "documentation": ""
             }
+          },
+          {
+            "id": "CP-003",
+            "date": "2026-12-16",
+            "title": "Implementing and Testing Offline-First Database and Synchronization Services",
+            "category": "Development and Testing",
+            "status": "Completed",
+            "summary": "Implemented and validated the core offline-first database and synchronization components for CollectorPlus. Expanded automated test coverage for local mutation handling, category, collection, and wishlist repositories, synchronization queue operations, sync service execution, Supabase push operations, and remote data pull operations. Verified CRUD operations, user data isolation, soft deletion, queue processing, conflict protection, error handling, recovery scenarios, and synchronization timestamp management.",
+            "objectives": [
+              "Implement and verify local database repository operations.",
+              "Validate local mutation creation and synchronization queue integration.",
+              "Create organized and maintainable automated test suites.",
+              "Ensure user data isolation and proper handling of deleted records.",
+              "Implement and test synchronization queue repository operations.",
+              "Validate pushing offline changes from SQLite to Supabase.",
+              "Validate pulling remote changes from Supabase into SQLite.",
+              "Protect pending local changes from being overwritten by remote updates.",
+              "Test synchronization error handling, recovery, concurrency, and timestamp management.",
+              "Establish automated test coverage for the core offline-first architecture."
+            ],
+            "technologies": [
+              "Expo SQLite",
+              "Supabase",
+              "TypeScript",
+              "Jest",
+              "SQL.js",
+              "Expo Crypto"
+            ],
+            "implementation": [
+              {
+                "title": "Local Mutation Helper Testing",
+                "description": "Created separate test suites for mutation creation, queue resolution, and validation. Verified that local INSERT, UPDATE, and DELETE operations generate appropriate synchronization queue entries, resolve existing mutations correctly, and validate supported tables and operations."
+              },
+              {
+                "title": "Category Repository CRUD Testing",
+                "description": "Completed CREATE, READ, UPDATE, and DELETE test suites for the Category Repository. Verified category creation, UUID generation, default values, alphabetical ordering, user ownership, category updates, predefined category protection, soft deletion, and synchronization queue operations."
+              },
+              {
+                "title": "Collection Repository CRUD Testing",
+                "description": "Created and tested separate CREATE, READ, UPDATE, and DELETE test suites for collection items. Verified item creation, retrieval, user isolation, category associations, amounts, comments, icons, colors, soft deletion, and synchronization queue integration."
+              },
+              {
+                "title": "Wishlist Repository CRUD Testing",
+                "description": "Completed CREATE, READ, UPDATE, and DELETE test suites for wishlist items. Verified wishlist item creation, retrieval, user ownership, field updates, soft deletion, deleted record filtering, and synchronization queue integration."
+              },
+              {
+                "title": "Synchronization Queue Repository Testing",
+                "description": "Created and tested separate suites for queue claiming, status management, recovery, cleanup, and queue count operations. Verified that synchronization records are correctly retrieved, processed, updated, recovered after failures, and isolated by user."
+              },
+              {
+                "title": "Sync Service Testing",
+                "description": "Created tests for synchronization validation, execution flow, error handling, and concurrency. Verified that synchronization only proceeds under valid conditions, handles failures appropriately, and prevents overlapping synchronization operations."
+              },
+              {
+                "title": "Sync Push Service Testing",
+                "description": "Created separate test suites for push operations, failure handling, queue processing, and local synchronization status updates. Verified INSERT, UPDATE, and DELETE operations, Supabase-compatible payload handling, queue processing, and local record updates after successful synchronization."
+              },
+              {
+                "title": "Sync Pull Service Testing",
+                "description": "Created separate test suites for validation, remote data fetching, local database updates, conflict protection, error handling, and timestamp management. Verified that remote categories, collection items, and wishlist items can be retrieved and applied to SQLite while preserving pending local changes."
+              },
+              {
+                "title": "Conflict Protection and Data Integrity",
+                "description": "Added tests to ensure that remote updates do not overwrite local records with pending or failed synchronization states. Also verified that locally deleted records and records with unresolved synchronization changes are protected during the pull process."
+              },
+              {
+                "title": "Synchronization Error Handling and Recovery",
+                "description": "Validated how synchronization components respond to failed operations. Tested queue recovery, failed push operations, remote fetch errors, and the preservation of synchronization metadata when a pull operation fails."
+              },
+              {
+                "title": "Timestamp and Incremental Synchronization",
+                "description": "Added tests for synchronization timestamps and last_pull_at metadata. Verified that remote data fetching uses the appropriate timestamp information and that the last successful pull timestamp is updated only after successful processing."
+              },
+              {
+                "title": "Test Database Environment and Organization",
+                "description": "Used SQL.js as the SQLite testing environment to execute repository queries without requiring the native Expo SQLite runtime. Maintained reusable test fixtures, database reset functionality, mocked native dependencies, and separate test files organized by component and responsibility."
+              }
+            ],
+            "challenges": [
+              {
+                "problem": "Native Expo SQLite is not directly available in the Jest testing environment.",
+                "solution": "Introduced SQL.js as a test database adapter to execute SQL queries during automated tests."
+              },
+              {
+                "problem": "SQL.js rejected undefined values passed to prepared SQL statements.",
+                "solution": "Added SQL parameter validation and traced the issue to missing deterministic expo-crypto UUID mocks in the affected test suites."
+              },
+              {
+                "problem": "Test cases expected records that were not inserted into the isolated test database.",
+                "solution": "Updated test setup and reusable fixtures to explicitly insert the required records before validating repository behavior."
+              },
+              {
+                "problem": "Repository and synchronization tests became difficult to maintain as the number of test cases increased.",
+                "solution": "Organized tests into separate files by repository operation and synchronization responsibility, using descriptive test identifiers."
+              },
+              {
+                "problem": "Concurrency tests produced inconsistent results when relying on asynchronous timing alone.",
+                "solution": "Updated the tests to use explicitly controlled promises to make synchronization execution deterministic."
+              },
+              {
+                "problem": "Some push service error assertions did not match the actual stored error representation.",
+                "solution": "Adjusted test expectations to reflect the current implementation's error conversion behavior."
+              },
+              {
+                "problem": "TypeScript could not safely determine the correct remote record type across multiple database table operations.",
+                "solution": "Introduced explicit conditional type narrowing based on the target table."
+              },
+              {
+                "problem": "Synchronization metadata must not advance when remote fetching or processing fails.",
+                "solution": "Added error handling and timestamp tests to verify that last_pull_at remains unchanged after unsuccessful pull operations."
+              }
+            ],
+            "tests": {
+              "results": [
+                {
+                  "name": "Local Mutation Helper",
+                  "status": "Passed",
+                  "details": "Tested mutation creation, queue resolution, and validation for local INSERT, UPDATE, and DELETE operations. Total: 20 passed."
+                },
+                {
+                  "name": "Category Repository CRUD",
+                  "status": "Passed",
+                  "details": "Tested category creation, retrieval, updates, soft deletion, ownership, ordering, and synchronization queue integration. Total: 21 passed."
+                },
+                {
+                  "name": "Collection Repository CRUD",
+                  "status": "Passed",
+                  "details": "Tested collection item creation, retrieval, updates, soft deletion, user isolation, and synchronization queue integration. Total: 28 passed."
+                },
+                {
+                  "name": "Wishlist Repository CRUD",
+                  "status": "Passed",
+                  "details": "Tested wishlist item creation, retrieval, updates, soft deletion, user isolation, and synchronization queue integration. Total: 28 passed."
+                },
+                {
+                  "name": "Sync Queue Repository",
+                  "status": "Passed",
+                  "details": "Tested queue claiming, status updates, recovery, cleanup, and queue counts. Total: 37 passed."
+                },
+                {
+                  "name": "Sync Service",
+                  "status": "Passed",
+                  "details": "Tested validation, synchronization execution flow, error handling, and concurrency. Total: 22 passed."
+                },
+                {
+                  "name": "Sync Push Service",
+                  "status": "Passed",
+                  "details": "Tested INSERT, UPDATE, DELETE operations, failure handling, queue processing, and local synchronization status updates. Total: 26 passed."
+                },
+                {
+                  "name": "Sync Pull Service - Validation",
+                  "status": "Passed",
+                  "details": "Tested synchronization metadata validation and initial migration requirements. Total: 2 passed."
+                },
+                {
+                  "name": "Sync Pull Service - Fetch",
+                  "status": "Passed",
+                  "details": "Tested remote data fetching for supported database tables. Total: 3 passed."
+                },
+                {
+                  "name": "Sync Pull Service - Apply",
+                  "status": "Passed",
+                  "details": "Tested inserting and updating remote records in the local SQLite database. Total: 6 passed."
+                },
+                {
+                  "name": "Sync Pull Service - Conflict Protection",
+                  "status": "Passed",
+                  "details": "Tested protection of pending local changes, failed synchronization records, and locally deleted records. Total: 3 passed."
+                },
+                {
+                  "name": "Sync Pull Service - Error Handling",
+                  "status": "Passed",
+                  "details": "Tested remote fetch and processing failures, including appropriate error handling and metadata preservation. Total: 6 passed."
+                },
+                {
+                  "name": "Sync Pull Service - Timestamp",
+                  "status": "Passed",
+                  "details": "Tested pull timestamp handling and synchronization metadata updates. Total: 3 passed."
+                }
+              ]
+            },
+            "errors": [
+              {
+                "problem": "SQL.js rejected an undefined UUID parameter during repository update tests.",
+                "solution": "Added deterministic expo-crypto.randomUUID mocks to the affected test environments."
+              },
+              {
+                "problem": "Category ordering tests expected a category that was not present in the test database.",
+                "solution": "Explicitly inserted the missing category into the test database before checking sorted results."
+              },
+              {
+                "problem": "Concurrency tests were sensitive to asynchronous execution timing.",
+                "solution": "Used explicitly controlled promises to make synchronization execution deterministic."
+              },
+              {
+                "problem": "TypeScript could not safely determine the correct remote record type across multiple table operations.",
+                "solution": "Introduced explicit conditional type narrowing based on the target table."
+              },
+              {
+                "problem": "Pull failures could potentially result in incorrect synchronization timestamp updates.",
+                "solution": "Added tests to ensure failed pull operations do not advance the last successful pull timestamp."
+              }
+            ],
+            "results": [
+              "Completed Local Mutation Helper testing with 20 passing tests.",
+              "Completed Category Repository CRUD testing with 21 passing tests.",
+              "Completed Collection Repository CRUD testing with 28 passing tests.",
+              "Completed Wishlist Repository CRUD testing with 28 passing tests.",
+              "Completed Sync Queue Repository testing with 37 passing tests.",
+              "Completed Sync Service testing with 22 passing tests.",
+              "Completed Sync Push Service testing with 26 passing tests.",
+              "Completed Sync Pull Service testing with 23 passing tests.",
+              "Validated local mutation handling, repository CRUD operations, and synchronization queue integration.",
+              "Validated local-to-remote synchronization through Supabase push operations.",
+              "Validated remote-to-local data fetching and application.",
+              "Verified protection of pending local changes during remote synchronization.",
+              "Established automated coverage for synchronization failures, recovery, concurrency, and timestamp handling.",
+              "Recorded a total of 205 passing tests across the local database and synchronization components."
+            ],
+            "learnings": [
+              "Offline-first synchronization requires separate validation of local mutations, repository operations, queue processing, remote pushes, and remote pulls.",
+              "Synchronization queue operations must maintain user isolation and reliable processing states.",
+              "Remote updates must not overwrite local changes that have not yet been synchronized.",
+              "Synchronization timestamps should represent successful operations rather than attempted operations.",
+              "Concurrency tests are more reliable when asynchronous execution is explicitly controlled.",
+              "Automated tests should validate both database state and synchronization metadata.",
+              "Separating repository and synchronization responsibilities into focused services makes testing and troubleshooting easier.",
+              "Reusable test fixtures and isolated SQL.js databases make repository testing more predictable and maintainable."
+            ],
+            "nextSteps": [
+              "Review the completed repository and synchronization service implementations.",
+              "Create integration tests covering the complete synchronization workflow.",
+              "Validate the interaction between local CRUD operations, the synchronization queue, Supabase push operations, and remote pull operations.",
+              "Test complete offline-to-online synchronization scenarios.",
+              "Verify synchronization recovery after network interruptions and failed requests.",
+              "Perform broader integration testing before considering the offline-first synchronization implementation complete."
+            ],
+            "links": {
+              "repository": "",
+              "documentation": ""
+            }
           }
         ]
       }
